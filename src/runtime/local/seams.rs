@@ -210,6 +210,7 @@ impl LocalBook {
 
     pub(crate) fn is_unobserved(record: &LocalRequest) -> bool {
         matches!(record.route, LocalRoute::Managed { .. })
+            && record.claimer.is_none()
             && matches!(
                 &record.owner,
                 LocalOwner::Front { slot, pay: None } if slot.is_unique()
